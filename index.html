@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lauren Studio | Advanced Mobile Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #030712; 
+            color: #f3f4f6; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth; 
+        }
+        .bento-card {
+            background: linear-gradient(145deg, rgba(17, 24, 39, 0.8), rgba(3, 7, 18, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(to right, #0ea5e9, #6366f1);
+            padding: 1px;
+        }
+        .inner-content {
+            background: #030712;
+            border-radius: calc(1rem - 1px);
+        }
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-gray-950/80 backdrop-blur-md px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-gradient-to-tr from-sky-500 to-indigo-600 rounded-lg"></div>
+                <span class="text-xl font-extrabold tracking-tighter">LAUREN STUDIO</span>
+            </div>
+            <div class="flex gap-8 text-xs font-bold uppercase tracking-widest text-gray-400">
+                <a href="#" onclick="showPage('home')" class="hover:text-sky-400 transition">Studio</a>
+                <a href="#" onclick="showPage('privacy')" class="hover:text-white transition underline decoration-sky-500 underline-offset-8">AI & Privacy</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="pt-24">
+        
+        <div id="home-page">
+            <section class="max-w-7xl mx-auto px-6 py-20">
+                <div class="max-w-3xl">
+                    <h1 class="text-6xl md:text-7xl font-extrabold tracking-tighter mb-8 leading-[1.1]">
+                        Architecting <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Intelligent</span> Mobile ecosystems.
+                    </h1>
+                    <p class="text-gray-400 text-lg mb-10 leading-relaxed">
+                        A full-cycle development studio specializing in high-load iOS and Android applications. We transform complex data into seamless user experiences.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                    <div class="md:col-span-2 bento-card rounded-3xl p-8">
+                        <h3 class="text-sm font-bold text-sky-400 uppercase tracking-widest mb-6">Core Tech Stack</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div>
+                                <h4 class="text-white text-xs font-bold mb-3 uppercase opacity-50">Mobile</h4>
+                                <ul class="text-sm space-y-2 text-gray-300">
+                                    <li>Swift / SwiftUI</li>
+                                    <li>Kotlin / Compose</li>
+                                    <li>Combine Framework</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-xs font-bold mb-3 uppercase opacity-50">Intelligence</h4>
+                                <ul class="text-sm space-y-2 text-gray-300">
+                                    <li>AWS Bedrock</li>
+                                    <li>OpenAI / Gemini / Cursor</li>
+                                    <li>Vector Databases</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-xs font-bold mb-3 uppercase opacity-50">Backend</h4>
+                                <ul class="text-sm space-y-2 text-gray-300">
+                                    <li>Node.js / Python</li>
+                                    <li>PostgreSQL</li>
+                                    <li>Redis</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-xs font-bold mb-3 uppercase opacity-50">Cloud</h4>
+                                <ul class="text-sm space-y-2 text-gray-300">
+                                    <li>AWS Lambda</li>
+                                    <li>S3 / CloudFront</li>
+                                    <li>IAM Security</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card rounded-3xl p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-indigo-400 uppercase tracking-widest mb-2">Internal R&D</h3>
+                            <p class="text-gray-400 text-sm">We utilize LLM-powered workflows to maintain 99.9% uptime and zero-defect deployments.</p>
+                        </div>
+                        <div class="mt-8 pt-8 border-t border-white/5">
+                            <span class="text-3xl font-bold">100%</span>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Native Deployment</p>
+                        </div>
+                    </div>
+
+                    <div class="bento-card rounded-3xl p-8">
+                        <h3 class="text-white font-bold mb-4">Ecosystems</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl text-sm">
+                                <span>iOS / iPadOS</span>
+                                <span class="text-xs text-sky-400 font-bold">ACTIVE</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl text-sm">
+                                <span>Android / Google Play</span>
+                                <span class="text-xs text-sky-400 font-bold">ACTIVE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2 bento-card rounded-3xl p-8 bg-gradient-to-br from-indigo-950/20 to-transparent">
+                        <h3 class="text-white font-bold mb-4">Strategic AI Integration</h3>
+                        <p class="text-gray-400 text-sm mb-6 max-w-xl leading-relaxed">
+                            Lauren Studio is currently deploying Claude-based internal assistants to accelerate code auditing and deep-tissue data analysis for our existing mobile portfolio.
+                        </p>
+                        <div class="flex gap-4">
+                            <div class="px-4 py-2 bg-white/5 rounded-full text-[10px] font-bold uppercase tracking-tighter border border-white/10">Data Analysis</div>
+                            <div class="px-4 py-2 bg-white/5 rounded-full text-[10px] font-bold uppercase tracking-tighter border border-white/10">Code Automation</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="privacy-page" class="hidden-section max-w-4xl mx-auto px-6 py-20">
+            <h2 class="text-5xl font-extrabold mb-12 tracking-tighter">AI Governance <br>& <span class="text-sky-400">Data Integrity</span></h2>
+            <div class="space-y-12">
+                <div class="bento-card p-8 rounded-2xl">
+                    <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">1. Data Architecture</h4>
+                    <p class="text-gray-400 leading-relaxed">Lauren Studio operates under a "Privacy by Design" framework. Our integration with AWS Bedrock ensures that all model interactions occur within encrypted VPC endpoints, preventing data leakage outside our secure perimeter.</p>
+                </div>
+                <div class="bento-card p-8 rounded-2xl">
+                    <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">2. Model Training Policy</h4>
+                    <p class="text-gray-400 leading-relaxed">We strictly adhere to Amazon Bedrock’s security standards: no customer data or internal company code is ever utilized for training base models by Anthropic or AWS.</p>
+                </div>
+                <div class="bento-card p-8 rounded-2xl text-center">
+                    <p class="text-sm text-gray-500 mb-2">Compliance Officer Contact</p>
+                    <a href="mailto:laurenannatorpe@gmail.com" class="text-xl font-bold text-sky-400 hover:text-white transition">laurenannatorpe@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-7xl mx-auto px-6 py-20 mt-20 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-left">
+                <p class="text-xs font-bold tracking-[0.3em] text-gray-600 uppercase mb-2">Est. 2025</p>
+                <p class="text-sm text-gray-400 font-medium">Lauren Studio // High Performance Mobile Engineering</p>
+            </div>
+            <a href="mailto:laurenannatorpe@gmail.com" class="px-8 py-3 bg-white text-black text-xs font-bold uppercase tracking-widest rounded-full hover:bg-sky-500 hover:text-white transition duration-300">
+                Contact Studio
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.getElementById('home-page').classList.add('hidden-section');
+            document.getElementById('privacy-page').classList.add('hidden-section');
+            document.getElementById(pageId + '-page').classList.remove('hidden-section');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
